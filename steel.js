@@ -480,34 +480,52 @@
     });
 
   }
-
-
+ 
   /* =====================================================
-     06. AUTOMATIC PHOTO LOADING
+     06. AUTOMATIC PHOTO LOADING — FIX 2.0
+     RU / KK / EN / ZH-CN
      ===================================================== */
 
   function initPhotos() {
 
-    const images =
-      document.querySelectorAll("img[data-src]");
-
+    const images = document.querySelectorAll(
+      ".photo-slot img[data-src], .photo-slot img[src]"
+    );
 
     images.forEach(function (img) {
 
-      const container =
-        img.closest(".photo-slot");
+      const container = img.closest(".photo-slot");
 
       const placeholder = container
         ? container.querySelector(".photo-placeholder")
         : null;
 
+      const source =
+        img.getAttribute("data-src") ||
+        img.getAttribute("src");
+
+      if (!source) return;
+
+      const filename = source
+        .split(/[?#]/)[0]
+        .split("/")
+        .pop();
+
+      if (!filename) return;
+
+      const imageUrl =
+        CONFIG.baseUrl +
+        "steel-images/" +
+        encodeURIComponent(filename);
 
       function showImage() {
 
         img.hidden = false;
+        img.style.display = "block";
 
         if (placeholder) {
           placeholder.hidden = true;
+          placeholder.style.display = "none";
         }
 
         if (container) {
@@ -516,42 +534,42 @@
 
       }
 
-
       function showPlaceholder() {
 
         img.hidden = true;
+        img.style.display = "none";
 
         if (placeholder) {
           placeholder.hidden = false;
+          placeholder.style.display = "";
         }
 
         if (container) {
           container.classList.remove("has-image");
         }
 
+        console.warn(
+          "PANEL MONTAGE: image unavailable:",
+          imageUrl
+        );
+
       }
 
+      img.loading = "eager";
+      img.decoding = "async";
 
       img.addEventListener("load", showImage);
-
       img.addEventListener("error", showPlaceholder);
 
-      img.src = new URL(
-        img.dataset.src,
-        CONFIG.baseUrl
-      ).href;
-
+      img.src = imageUrl;
 
       if (img.complete && img.naturalWidth > 0) {
-
         showImage();
-
       }
 
     });
 
   }
-
 
   /* =====================================================
      07. PRODUCT CONFIGURATION
