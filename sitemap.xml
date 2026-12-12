@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -302,4 +301,29 @@
     <loc>https://panelmontage-site.github.io/panelmontage-site/zh-cn/index.html</loc>
   </url>
 
+
+  <!-- ================================ -->
+  <!-- STEEL SUPPLY — RU / KK / EN / ZH -->
+  <!-- ================================ -->
+
+  <url>
+    <loc>https://panelmontage-site.github.io/panelmontage-site/steel-coils-kazakhstan.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+
+  <url>
+    <loc>https://panelmontage-site.github.io/panelmontage-site/kk/steel-coils-kazakhstan.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+
+  <url>
+    <loc>https://panelmontage-site.github.io/panelmontage-site/en/steel-coils-kazakhstan.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+
+  <url>
+    <loc>https://panelmontage-site.github.io/panelmontage-site/zh-cn/steel-coils-kazakhstan.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  
 </urlset>
